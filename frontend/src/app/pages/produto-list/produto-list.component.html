@@ -1,0 +1,33 @@
+<div class="container mt-3">
+  <h2 class="mb-3">Produtos</h2>
+
+  <button mat-raised-button color="primary" routerLink="/novo">Novo Produto</button>
+
+  <table class="table table-hover mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Preço</th>
+        <th>Quantidade</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of produtos">
+        <td>{{p.nome}}</td>
+        <td>{{p.descricao}}</td>
+        <td>{{p.preco | currency}}</td>
+        <td>{{p.quantidade}}</td>
+        <td> 
+          <button mat-icon-button color="warn" [routerLink]="['/editar', p.id]">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="accent" (click)="delete(p)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
